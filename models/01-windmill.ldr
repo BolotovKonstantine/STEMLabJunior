@@ -1,4 +1,4 @@
-0 STEM Lab Junior 01 - windmill with LEGO motor stand
+0 STEM Lab Junior 01 - windmill with LEGO motor stand and decorative facade
 0 Name: 01-windmill.ldr
 0 Author: STEM Lab Junior
 0 Prototype; check all joints, clearances and stability before powered use.
@@ -72,4 +72,20 @@
 1 71 0 0 -20 1 0 0 0 -1 0 0 0 -1 3713.dat
 0 STEP
 1 71 0 0 -60 1 0 0 0 -1 0 0 0 -1 3713.dat
+0 STEP
+1 71 -40 100 0 0 0 1 0 1 0 -1 0 0 4274.dat
+1 71 40 100 0 0 0 1 0 1 0 -1 0 0 4274.dat
+0 STEP
+1 15 10 130 -8 1 0 0 0 0 -1 0 1 0 3032.dat
+0 STEP
+1 4 10 90 -16 1 0 0 0 0 -1 0 1 0 3795.dat
+0 STEP
+1 4 10 70 -24 1 0 0 0 0 -1 0 1 0 3020.dat
+0 STEP
+1 4 10 60 -32 1 0 0 0 0 -1 0 1 0 3023.dat
+0 STEP
+1 70 0 150 -16 0 0 1 1 0 0 0 1 0 3023.dat
+0 STEP
+1 1 -20 120 -16 1 0 0 0 0 -1 0 1 0 3070b.dat
+1 1 40 120 -16 1 0 0 0 0 -1 0 1 0 3070b.dat
 0 STEP
