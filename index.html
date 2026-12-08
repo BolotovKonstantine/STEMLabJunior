@@ -1,9 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STEM Lab Junior</title><style>
 :root{--ink:#172b36;--muted:#526773;--paper:#f4f6f0;--blue:#166d83;--line:#dbe4df;--white:#fff;--yellow:#f6cb59}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px}.letters{display:flex;gap:3px}.letters b{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;color:white;background:#237ab4}.letters b:nth-child(2){background:#32875e}.letters b:nth-child(3){background:#ad7414}.letters b:nth-child(4){background:#c45148}button,a.button{font:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:750;min-height:44px;padding:10px 16px;color:var(--ink);background:#e5ebe6;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #e6ad23;outline-offset:3px}button.primary,button.active{background:var(--blue);color:white}button:disabled{opacity:.4;cursor:default}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}.hero,.panel,.lesson{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.hero{background:#e3efea}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-1.3px}h2{font-size:clamp(22px,4vw,32px);line-height:1.15}h3{font-size:19px}.muted,small{color:var(--muted)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.lesson{display:flex;flex-direction:column;gap:8px}.lesson svg{height:180px}.lesson button{margin-top:auto}.panel{margin-top:16px}.progress{height:8px;border-radius:8px;background:#e5ebe6;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:#36885e}.stephead{display:flex;align-items:center;justify-content:space-between;gap:8px}.stepimage{display:block;width:100%;max-height:420px;background:#f8faf8;border:1px solid var(--line);border-radius:16px;margin:12px 0}.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}.part{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#fff}.part svg{width:100%;height:64px}.part b{display:block}.part small{font-size:12px}.actions{justify-content:space-between;align-items:center}.note{border-left:4px solid #c99427;padding:10px 14px;background:#fff8e6;border-radius:4px;margin:12px 0}.steptext{font-size:clamp(19px,4vw,26px);font-weight:750;line-height:1.3}.tag{display:inline-block;background:#e5ebe6;border-radius:20px;padding:4px 10px;font-size:13px;font-weight:700}label{display:block;margin:10px 0}textarea,select{font:inherit;width:100%;border:1px solid #aebdb6;border-radius:10px;padding:10px;background:white;color:var(--ink)}textarea{min-height:90px}ul,ol{padding-left:22px}li{margin:5px 0}footer{font-size:13px;color:var(--muted)}a{color:#126c82}code{font-size:14px}.printall{display:none}@media(max-width:600px){header,main,footer{padding:12px}.hero,.panel,.lesson{padding:15px}.grid{grid-template-columns:1fr}.lesson svg{height:140px}.parts{grid-template-columns:repeat(3,minmax(0,1fr))}.part{padding:4px}.part svg{height:48px}.actions button{flex:1}.stephead{align-items:flex-start}}@media print{body{background:white}header,footer,.noprint,#app{display:none!important}.printall{display:block}.printpage{break-inside:avoid;border-bottom:1px solid #aaa;padding:8px}.printpage svg{max-height:230px}.printpage .parts{display:none}}
-</style></head><body><header><div class="logo"><span class="letters"><b>S</b><b>T</b><b>E</b><b>M</b></span> LAB JUNIOR</div><nav><button id="home">Уроки</button><button id="adult">Для папы</button></nav></header><main id="app"></main><main id="printall" class="printall"></main><footer>STEM Lab Junior · 0.2 · Авторские условные схемы, не официальные инструкции LEGO. Прототипы требуют проверки взрослым.</footer><script>
+</style></head><body><header><div class="logo"><span class="letters"><b>S</b><b>T</b><b>E</b><b>M</b></span> LAB JUNIOR</div><nav><button id="home">Уроки</button><button id="adult">Для папы</button></nav></header><main id="app"></main><main id="printall" class="printall"></main><footer>STEM Lab Junior · 0.3 · Авторские условные схемы, не официальные инструкции LEGO. Прототипы требуют проверки взрослым.</footer><script>
 'use strict';
 const colors={gray:'#b7c1c5',green:'#56a36f',black:'#303c44',blue:'#3c78c7',yellow:'#e9b741',red:'#d9554e'};
 const P={hub:['Трёхлучевой соединитель','57585', 'hub'],cross:['Угловой соединитель ось/пин','6536','cross'],pin:['Чёрный пин 2L','2780','pin'],pin3:['Синий пин 3L','6558','pin3'],beam5:['Балка 5L','32316','beam5'],beam3:['Балка 3L','32523','beam3'],beam11:['Балка 11L','32525','beam11'],ax5:['Ось 5L','32073','ax5'],ax6:['Ось 6L','3706','ax6'],ax8:['Ось 8L','3707','ax8'],bush:['Втулка 1L','3713','bush'],half:['Полувтулка ½L','4265c','half'],g8:['Шестерёнка 8 зубьев','10928 / 3647','g8'],g24:['Шестерёнка 24 зуба','3648','g24'],motor:['Средний мотор EV3','99455','motor'],brick:['Блок EV3','95646','brick'],cable:['Кабель EV3','25–50 см','cable']};
+Object.assign(P,{frame:['Рама 5×7','64179','frame'],beam15:['Балка 15L','32278','beam15'],beam13:['Балка 13L','41239','beam13'],beam9:['Балка 9L','40490','beam9'],ax10:['Ось 10L','3737','ax10']});
 const svg=(body,view='0 0 360 260',cls='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" class="${cls}" role="img" aria-label="Схема сборки">${body}</svg>`;
 const rect=(x,y,w,h,fill,rx=4,stroke='#34434a')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
 const circ=(x,y,r,fill,stroke='#34434a')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
@@ -17,13 +18,13 @@ function hub(){return [0,120,240].map(a=>group(0,0,a,rect(5,-3,15,6,colors.gray,
 function cross(){return rect(8,-7,16,14,colors.gray,3)+rect(9,0,14,16,colors.gray,2)+circ(16,16,7.2,colors.gray)+circ(16,16,4.2,'#f8faf8')}
 function gear(n,r){let pts=[];for(let i=0;i<n*4;i++){let a=i*Math.PI*2/(n*4),rr=(i%4===0||i%4===3)?r-2:r;pts.push(`${(Math.cos(a)*rr).toFixed(2)},${(Math.sin(a)*rr).toFixed(2)}`)}return `<polygon points="${pts.join(' ')}" fill="${n===8?'#68767d':'#aab5ba'}" stroke="#34434a" stroke-width="1"/>`+circ(0,0,5,'#f8faf8')+plus(0,0,3)}
 function motor(){return rect(-30,-21,60,42,'#e1e5e5',7)+rect(-25,-15,24,30,'#aab5ba',4)+circ(17,0,13,colors.red)+circ(17,0,6,'#f8faf8')+plus(17,0,3)}
-function part(k){let b='';if(k==='hub')b=hub();if(k==='cross')b=group(-16,-8,0,cross());if(k==='pin'||k==='pin3')b=pin(k==='pin3');if(k.startsWith('beam')){let n=+k.slice(4),u=n>5?9:15;b=group(-(n-1)*u/2,0,0,beam(n,n===3?colors.green:colors.gray,u))}if(k.startsWith('ax')){let n=+k.slice(2);b=group(-n*6,0,0,axle(n,12))}if(k==='bush'||k==='half')b=rect(-8,-9,k==='half'?8:16,18,k==='half'?colors.yellow:colors.gray,2)+plus(-3,0,3);if(k==='g8'||k==='g24')b=gear(k==='g8'?8:24,k==='g8'?12:25);if(k==='motor')b=motor();if(k==='brick')b=rect(-25,-24,50,48,'#d7dedf',5)+rect(-17,-18,34,19,'#9aa9a6')+circ(0,12,6,'#6e7c80');if(k==='cable')b='<path d="M-36 12Q-15 -32 10 5T36 -10" fill="none" stroke="#303c44" stroke-width="5"/>'+rect(-43,7,10,10,colors.black)+rect(32,-15,10,10,colors.black);return svg(group(60,35,0,b),'0 0 120 70')}
+function part(k){let b='';if(k==='hub')b=hub();if(k==='cross')b=group(-16,-8,0,cross());if(k==='pin'||k==='pin3')b=pin(k==='pin3');if(k.startsWith('beam')){let n=+k.slice(4),u=n>5?Math.min(9,108/n):15;b=group(-(n-1)*u/2,0,0,beam(n,n===3?colors.green:colors.gray,u))}if(k.startsWith('ax')){let n=+k.slice(2);b=group(-n*Math.min(6,54/n),0,0,axle(n,Math.min(12,108/n)))}if(k==='bush'||k==='half')b=rect(-8,-9,k==='half'?8:16,18,k==='half'?colors.yellow:colors.gray,2)+plus(-3,0,3);if(k==='g8'||k==='g24')b=gear(k==='g8'?8:24,k==='g8'?12:25);if(k==='frame')b=rect(-42,-30,84,60,colors.gray,5)+rect(-27,-15,54,30,'#f8faf8',3)+[0,1,2,3,4,5,6].map(i=>circ(-36+i*12,-24,3,'#f8faf8')+circ(-36+i*12,24,3,'#f8faf8')).join('')+[0,1,2].map(i=>circ(-36,-12+i*12,3,'#f8faf8')+circ(36,-12+i*12,3,'#f8faf8')).join('');if(k==='motor')b=motor();if(k==='brick')b=rect(-25,-24,50,48,'#d7dedf',5)+rect(-17,-18,34,19,'#9aa9a6')+circ(0,12,6,'#6e7c80');if(k==='cable')b='<path d="M-36 12Q-15 -32 10 5T36 -10" fill="none" stroke="#303c44" stroke-width="5"/>'+rect(-43,7,10,10,colors.black)+rect(32,-15,10,10,colors.black);return svg(group(60,35,0,b),'0 0 120 70')}
 function parts(items){return `<div class="parts">${Object.entries(items).map(([k,n])=>`<div class="part">${part(k)}<b>${n} × ${P[k][0]}</b><small>${P[k][1]}</small></div>`).join('')}</div>`}
 function rotor(conn=3,blades=3,reinforce=3,loose=-1,short=false){let b=group(0,0,-90,hub());for(let i=0;i<3;i++){let a=-90+i*120;if(i<conn)b+=group(0,0,a,cross());if(i<blades){let n=short?3:5;b+=group(0,0,a,group(16,16,0,beam(n,short?colors.green:colors.gray))+circ(16,16,4,colors.black));if(i<reinforce&&!short)b+=group(0,0,a,group(48,16,0,beam(3,colors.green))+circ(48,16,4,colors.black)+circ(80,16,4,colors.black));else if(i===loose&&!short)b+=group(0,0,a,circ(48,16,4,colors.black)+circ(80,16,4,colors.black));}}return b}
 function windView(c,b,r,loose=-1){return svg(group(180,126,0,rotor(c,b,r,loose))+txt(180,247,'Вид спереди · все три лопасти смещены одинаково'),undefined,'stepimage')}
-function windSide(stage){let b=rect(30,184,100,35,'#dce4df',3)+txt(80,204,'опора папы')+group(65,126,0,motor())+txt(65,91,'EV3 · условно');if(stage>=1)b+=rect(82,123,100,6,colors.black,1);if(stage>=2)b+=rect(112,117,20,18,colors.gray,2);if(stage>=3){b+=rect(132,116,20,20,colors.gray,3)+rect(152,72,20,108,colors.gray,3)+rect(172,88,20,76,colors.green,3);}if(stage>=4)b+=rect(152,117,20,18,colors.gray,2);b+=txt(122,232,'Ось 5L · втулка · ступица · втулка',11)+txt(180,249,'Вид сбоку · положение лопастей условное');return svg(b,undefined,'stepimage')}
+function windSide(stage){let b=rect(30,184,100,35,'#dce4df',3)+txt(80,204,'LEGO-стойка')+group(65,126,0,motor())+txt(65,91,'EV3 · условно');if(stage>=1)b+=rect(82,123,100,6,colors.black,1);if(stage>=2)b+=rect(112,117,20,18,colors.gray,2);if(stage>=3){b+=rect(132,116,20,20,colors.gray,3)+rect(152,72,20,108,colors.gray,3)+rect(172,88,20,76,colors.green,3);}if(stage>=4)b+=rect(152,117,20,18,colors.gray,2);b+=txt(122,232,'Ось 5L · втулка · ступица · втулка',11)+txt(180,249,'Вид сбоку · мотор на LEGO-стойке');return svg(b,undefined,'stepimage')}
 function baseTop(feet=2,stack=2,pins=2,gears=0,platform=false){let b='';for(let i=0;i<feet;i++)b+=group(100+i*160,98,90,beam(5,colors.gray));if(stack)b+=group(100,130,0,beam(11,colors.gray));if(pins>0)b+=circ(100,130,5,colors.blue);if(pins>1)b+=circ(260,130,5,colors.blue);if(gears>0)b+=group(164,130,0,gear(8,9));if(gears>1)b+=group(196,130,0,gear(24,25));if(platform)b+=group(196,130,0,`<g opacity=".8">${rotor(3,3,0,-1,true)}</g>`);b+=txt(180,235,stack===2?'Вид сверху · две балки 11L одна над другой':'Вид сверху');if(gears)b+=txt(164,175,'8',12)+txt(196,175,'24',12);return svg(b,undefined,'stepimage')}
-function baseSide(stage){const x=180,y=135,u=.8;const X=n=>x+u*n,Y=n=>y+u*n;const piece=(cx,cy,w,h,c)=>rect(X(cx-w/2),Y(cy-h/2),w*u,h*u,c,2);let b=piece(0,0,220,20,colors.gray)+piece(0,20,220,20,colors.gray)+piece(-100,40,20,20,colors.gray)+piece(100,40,20,20,colors.gray)+rect(86,175,26,52,'#dce4df')+rect(248,175,26,52,'#dce4df');if(stage>=1){b+=piece(-20,40,6,160,colors.black)+piece(-20,-20,24,20,'#68767d');}if(stage>=2)b+=piece(-20,-35,18,10,colors.yellow);if(stage>=3)b+=piece(20,-20,6,120,colors.black)+piece(20,35,18,10,colors.yellow);if(stage>=4)b+=piece(20,-20,64,20,'#aab5ba');if(stage>=5)b+=piece(20,-40,18,20,colors.gray);if(stage>=6)b+=piece(20,-60,18,20,colors.gray)+piece(20,-80,112,20,colors.green);if(stage>=7)b+=piece(20,-75,18,10,colors.yellow);if(stage>=8)b+=txt(180,244,'Мотор под осью 8L · только устойчивое крепление',11);else b+=txt(180,244,'Вид сбоку · уровни деталей по LDraw',11);if(stage>=1)b+=txt(153,89,'8',11);if(stage>=4)b+=txt(216,89,'24',11);return svg(b,undefined,'stepimage')}
+function baseSide(stage){const x=180,y=135,u=.8;const X=n=>x+u*n,Y=n=>y+u*n;const piece=(cx,cy,w,h,c)=>rect(X(cx-w/2),Y(cy-h/2),w*u,h*u,c,2);let b=piece(0,0,220,20,colors.gray)+piece(0,20,220,20,colors.gray)+piece(-100,40,20,20,colors.gray)+piece(100,40,20,20,colors.gray)+rect(86,175,26,52,'#dce4df')+rect(248,175,26,52,'#dce4df');if(stage>=1){b+=piece(-20,40,6,160,colors.black)+piece(-20,-20,24,20,'#68767d');}if(stage>=2)b+=piece(-20,-35,18,10,colors.yellow);if(stage>=3)b+=piece(20,-20,6,120,colors.black)+piece(20,35,18,10,colors.yellow);if(stage>=4)b+=piece(20,-20,64,20,'#aab5ba');if(stage>=5)b+=piece(20,-40,18,20,colors.gray);if(stage>=6)b+=piece(20,-60,18,20,colors.gray)+piece(20,-80,112,20,colors.green);if(stage>=7)b+=piece(20,-75,18,10,colors.yellow);if(stage>=8)b+=txt(180,244,'Мотор под осью 5L · LEGO-стойка',11);else b+=txt(180,244,'Вид сбоку · уровни деталей по LDraw',11);if(stage>=1)b+=txt(153,89,'8',11);if(stage>=4)b+=txt(216,89,'24',11);return svg(b,undefined,'stepimage')}
 const W=[];const C=[];const step=(arr,t,add,draw,tip='')=>arr.push({t,add,draw,tip});
 step(W,'Найди трёхлучевой соединитель.',{hub:1},()=>windView(0,0,0),'В центре отверстие для крестовой оси.');
 for(let i=1;i<=3;i++)step(W,`Надень соединитель на луч ${i}.`,{cross:1},()=>windView(i,0,0),'Круглое отверстие смотрит на тебя и смещено вбок. Все три соединителя поверни одинаково относительно лучей.');
@@ -32,14 +33,1463 @@ for(let i=1;i<=3;i++){step(W,`Вставь два пина в лопасть ${i
 step(W,'Папа вставляет ось в мотор.',{motor:1,ax5:1},()=>windSide(1),'Мотор пока выключен.');step(W,'Надень втулку на ось.',{bush:1},()=>windSide(2));step(W,'Надень готовые лопасти на ось.',{},()=>windSide(3),'Крестовое отверстие в центре ротора.');step(W,'Закрепи ротор второй втулкой.',{bush:1},()=>windSide(4),'Не дави на корпус мотора. Папа проверяет глубину посадки оси и надёжность всех лопастей.');
 step(C,'Положи две короткие балки параллельно.',{beam5:2},()=>baseTop(2,0,0));step(C,'Положи длинную балку поперёк.',{beam11:1},()=>baseTop(2,1,0),'Крайние отверстия над центрами коротких балок.');step(C,'Положи вторую длинную балку сверху.',{beam11:1},()=>baseTop(2,2,0));step(C,'Соедини три слоя синим пином слева.',{pin3:1},()=>baseTop(2,2,1));step(C,'Соедини три слоя синим пином справа.',{pin3:1},()=>baseTop(2,2,2));
 step(C,'Вставь длинную ось в отверстие 5 и надень маленькую шестерёнку.',{ax8:1,g8:1},()=>baseSide(1),'Ось выступает вниз; шестерёнка лежит над верхней балкой.');step(C,'Надень жёлтую полувтулку над маленькой шестерёнкой.',{half:1},()=>baseSide(2),'Конец оси сверху не должен выступать выше полувтулки.');step(C,'Вставь ось 6L в отверстие 7. Закрепи снизу полувтулкой.',{ax6:1,half:1},()=>baseSide(3));step(C,'Надень большую шестерёнку.',{g24:1},()=>baseTop(2,2,2,2),'Шестерёнки на одной высоте; расстояние между осями — два шага отверстий (5 и 7).');step(C,'Надень серую втулку над большой шестерёнкой.',{bush:1},()=>baseSide(5));step(C,'Возьми трёхлучевой соединитель.',{hub:1},()=>windView(0,0,0));for(let i=1;i<=3;i++)step(C,`Надень соединитель на луч ${i}.`,{cross:1},()=>windView(i,0,0),'Все три круглых отверстия направлены вверх и смещены одинаково.');for(let i=1;i<=3;i++)step(C,`Прикрепи короткое сиденье ${i}.`,{beam3:1,pin:1},()=>svg(group(180,125,0,rotor(3,i,0,-1,true))+txt(180,245,'Вид сверху · короткие балки'),undefined,'stepimage'),'Пин в крайнее отверстие; балка направлена параллельно лучу ступицы.');step(C,'Надень карусель на ось большой шестерёнки.',{},()=>baseSide(6));step(C,'Закрепи сверху полувтулкой.',{half:1},()=>baseSide(7));step(C,'Папа ставит основание на две устойчивые опоры и проверяет возможность закрепить мотор снизу.',{motor:1},()=>baseSide(8),'Проверь, что мотор не касается второй оси, а сиденья не задевают маленькую шестерёнку. Если мотор нельзя устойчиво закрепить — проводим только ручной опыт.');
-const lessons=[{name:'Мельница',date:'9 декабря 2026',sub:'Прямой привод · симметрия',mission:'Построй мельницу с тремя одинаковыми лопастями. Пусть она оживёт!',steps:W,cover:()=>windView(3,3,3),experiments:['Предскажи, в какую сторону повернутся лопасти. Папа меняет знак скорости в программе.','Сравни короткие запуски на 10% и 20% мощности EV3-G (или 45°/с и 90°/с в Pybricks).','После остановки найди три одинаковых лопасти. Сними все три зелёные балки и сравни форму.'],parent:'Взрослый надёжно фиксирует мотор на устойчивой опоре так, чтобы ось была горизонтальна, а до стола и корпуса было не менее 8 см от центра ротора (и свободный запас). Не крепить к краю стола ненадёжно. Ротор не должен задевать опору. Если соединитель или втулки не садятся без усилия, остановиться и подобрать длину оси. Постоянное LEGO-крепление мотора пока не разработано.'},{name:'Карусель',date:'13 декабря 2026',sub:'Шестерёнки · отношение 3:1',mission:'Построй аттракцион, который крутится медленнее мотора.',steps:C,cover:()=>baseTop(2,2,2,2,true),experiments:['При отключённом моторе поверни маленькую шестерёнку рукой три раза. Большая сделает примерно один оборот.','Посмотри, в одну или разные стороны вращаются шестерёнки.','После остановки отметь цветом одно сиденье и посчитай обороты.'],parent:'Две опоры под концами основания должны быть устойчивыми, оставляя снизу место для мотора. Мотор взрослый надёжно фиксирует вертикально снизу, ось входит в его гнездо. Если устойчивого крепления нет, только ручная демонстрация без питания. Сначала проверь вращение вручную без мотора: обе оси свободны, зубья зацепляются, сиденья проходят над маленькой шестерёнкой, выступ оси не мешает. Не включать при заедании или неустойчивости. 8/24 зуба дают снижение скорости в 3 раза и смену направления. Постоянное крепление мотора не разработано.'}];
+// Motor mounts, geometry in LDraw units (20 LDU = 8 mm).
+const motorMounts = [
+  [
+    {
+      "t": "Возьми средний мотор EV3.",
+      "parts": [
+        {
+          "k": "motor",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Мотор пока не подключаем."
+    },
+    {
+      "t": "Вставь два чёрных пина в нижнюю пару боковых отверстий слева.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -30,
+            40,
+            30
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            -30,
+            40,
+            70
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Два отверстия через одно, в нижних выступах корпуса."
+    },
+    {
+      "t": "Надень раму 5×7 слева.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            -40,
+            100,
+            50
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Длинная сторона вертикально. Пины входят во второе и четвёртое отверстия короткого верхнего края."
+    },
+    {
+      "t": "Вставь два чёрных пина в нижнюю пару боковых отверстий справа.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            30,
+            40,
+            30
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            30,
+            40,
+            70
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Два отверстия через одно, в нижних выступах корпуса."
+    },
+    {
+      "t": "Надень раму 5×7 справа.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            40,
+            100,
+            50
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Длинная сторона вертикально. Пины входят во второе и четвёртое отверстия короткого верхнего края."
+    },
+    {
+      "t": "Вставь два пина в нижний край левой рамы.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -50,
+            160,
+            30
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            -50,
+            160,
+            70
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Второе и четвёртое отверстия."
+    },
+    {
+      "t": "Прикрепи длинную балку 15L слева.",
+      "parts": [
+        {
+          "k": "beam15",
+          "p": [
+            -60,
+            160,
+            90
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Совмести отверстия 5 и 7 балки с пинами. Более длинная часть направлена к кабелю мотора."
+    },
+    {
+      "t": "Вставь два пина в нижний край правой рамы.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            50,
+            160,
+            30
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            50,
+            160,
+            70
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Второе и четвёртое отверстия."
+    },
+    {
+      "t": "Прикрепи длинную балку 15L справа.",
+      "parts": [
+        {
+          "k": "beam15",
+          "p": [
+            60,
+            160,
+            90
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Совмести отверстия 5 и 7 балки с пинами. Более длинная часть направлена к кабелю мотора."
+    },
+    {
+      "t": "Продень ось 10L через обе рамы и обе длинные балки (переднее отверстие).",
+      "parts": [
+        {
+          "k": "ax10",
+          "p": [
+            0,
+            160,
+            10
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Ось проходит через крайнее отверстие нижнего ряда обеих рам."
+    },
+    {
+      "t": "Закрепи ось двумя серыми втулками снаружи.",
+      "parts": [
+        {
+          "k": "bush",
+          "p": [
+            -80,
+            160,
+            10
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "k": "bush",
+          "p": [
+            80,
+            160,
+            10
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Не стягивай рамы слишком сильно."
+    },
+    {
+      "t": "Продень ось 10L через обе рамы и обе длинные балки (заднее отверстие).",
+      "parts": [
+        {
+          "k": "ax10",
+          "p": [
+            0,
+            160,
+            90
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Ось проходит через крайнее отверстие нижнего ряда обеих рам."
+    },
+    {
+      "t": "Закрепи ось двумя серыми втулками снаружи.",
+      "parts": [
+        {
+          "k": "bush",
+          "p": [
+            -80,
+            160,
+            90
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "k": "bush",
+          "p": [
+            80,
+            160,
+            90
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Не стягивай рамы слишком сильно."
+    }
+  ],
+  [
+    {
+      "t": "Поставь нижнюю раму 5×7 слева.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            -80,
+            240,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Длинная сторона вертикально."
+    },
+    {
+      "t": "Вставь пин в среднее отверстие верхнего торца.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -80,
+            170,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Пин направлен вертикально."
+    },
+    {
+      "t": "Поставь сверху вторую раму 5×7.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            -80,
+            100,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Вставь два пина в верхнюю раму снаружи.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -90,
+            60,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            -90,
+            140,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Второе и шестое отверстия передней длинной стороны."
+    },
+    {
+      "t": "Вставь ещё два пина в нижнюю раму.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -90,
+            200,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            -90,
+            280,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Соедини обе рамы балкой 13L.",
+      "parts": [
+        {
+          "k": "beam13",
+          "p": [
+            -100,
+            160,
+            40
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Балка вертикальна; пины входят в отверстия 2, 6, 9 и 13, если считать сверху. Проверь совпадение отверстий."
+    },
+    {
+      "t": "Поставь нижнюю раму 5×7 справа.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            80,
+            240,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Длинная сторона вертикально."
+    },
+    {
+      "t": "Вставь пин в среднее отверстие верхнего торца.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            80,
+            170,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Пин направлен вертикально."
+    },
+    {
+      "t": "Поставь сверху вторую раму 5×7.",
+      "parts": [
+        {
+          "k": "frame",
+          "p": [
+            80,
+            100,
+            0
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Вставь два пина в верхнюю раму снаружи.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            90,
+            60,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            90,
+            140,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Второе и шестое отверстия передней длинной стороны."
+    },
+    {
+      "t": "Вставь ещё два пина в нижнюю раму.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            90,
+            200,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            90,
+            280,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Соедини обе рамы балкой 13L.",
+      "parts": [
+        {
+          "k": "beam13",
+          "p": [
+            100,
+            160,
+            40
+          ],
+          "m": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Балка вертикальна; пины входят в отверстия 2, 6, 9 и 13, если считать сверху. Проверь совпадение отверстий."
+    },
+    {
+      "t": "Продень ось 10L поперёк нижних рам сзади.",
+      "parts": [
+        {
+          "k": "ax10",
+          "p": [
+            0,
+            300,
+            -40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Через нижние угловые отверстия рам."
+    },
+    {
+      "t": "Надень две полувтулки на концы оси.",
+      "parts": [
+        {
+          "k": "half",
+          "p": [
+            -95,
+            300,
+            -40
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "k": "half",
+          "p": [
+            95,
+            300,
+            -40
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Продень ось 10L поперёк нижних рам спереди.",
+      "parts": [
+        {
+          "k": "ax10",
+          "p": [
+            0,
+            300,
+            40
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Через нижние угловые отверстия рам."
+    },
+    {
+      "t": "Надень две полувтулки на концы оси.",
+      "parts": [
+        {
+          "k": "half",
+          "p": [
+            -95,
+            300,
+            40
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "k": "half",
+          "p": [
+            95,
+            300,
+            40
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Вставь пин снизу в среднее отверстие торца левой рамы.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -80,
+            310,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Прикрепи балку 9L как ножку.",
+      "parts": [
+        {
+          "k": "beam9",
+          "p": [
+            -80,
+            320,
+            0
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Среднее отверстие балки на пине."
+    },
+    {
+      "t": "Вставь пин снизу в среднее отверстие торца правой рамы.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            80,
+            310,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Прикрепи балку 9L как ножку.",
+      "parts": [
+        {
+          "k": "beam9",
+          "p": [
+            80,
+            320,
+            0
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": "Среднее отверстие балки на пине."
+    },
+    {
+      "t": "Вставь два пина сверху в задние концы ножек.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -80,
+            310,
+            -80
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            80,
+            310,
+            -80
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Соедини ножки поперечной балкой 9L.",
+      "parts": [
+        {
+          "k": "beam9",
+          "p": [
+            0,
+            300,
+            -80
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Крайние отверстия поперечной балки на пинах."
+    },
+    {
+      "t": "Вставь два пина сверху в передние концы ножек.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -80,
+            310,
+            80
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            80,
+            310,
+            80
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Соедини ножки поперечной балкой 9L.",
+      "parts": [
+        {
+          "k": "beam9",
+          "p": [
+            0,
+            300,
+            80
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Крайние отверстия поперечной балки на пинах."
+    },
+    {
+      "t": "Вставь по пину сверху в среднее отверстие торца каждой верхней рамы.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -80,
+            30,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            80,
+            30,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Положи поперёк длинную балку 11L.",
+      "parts": [
+        {
+          "k": "beam11",
+          "p": [
+            0,
+            20,
+            0
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Рамы под отверстиями 2 и 10."
+    },
+    {
+      "t": "Вставь два пина снизу в отверстия 4 и 6 балки.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -40,
+            30,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            0,
+            30,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Прикрепи средний мотор снизу.",
+      "parts": [
+        {
+          "k": "motor",
+          "p": [
+            -20,
+            30,
+            0
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0
+          ]
+        }
+      ],
+      "tip": "Красный выход смотрит вверх, совмещён с отверстием 5; два боковых отверстия передней плоскости корпуса на пинах. Кабель снизу."
+    },
+    {
+      "t": "Вставь два пина в крайние отверстия верхней стороны балки.",
+      "parts": [
+        {
+          "k": "pin",
+          "p": [
+            -100,
+            10,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "k": "pin",
+          "p": [
+            100,
+            10,
+            0
+          ],
+          "m": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "t": "Надень сверху вторую балку 11L.",
+      "parts": [
+        {
+          "k": "beam11",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "m": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tip": "Все отверстия совпадают."
+    }
+  ]
+];
+
+function mountDraw(li,stage,extra=''){
+ const arr=motorMounts[li];const all=arr.slice(0,stage+1).flatMap((s,i)=>s.parts.map(p=>({...p,fresh:i===stage})));
+ const project=(v,mirror=1)=>[v[0]*.78*mirror-v[2]*.58,v[1]*.83+v[0]*.28*mirror+v[2]*.32];
+ const world=(q,v)=>[0,1,2].map(i=>q.p[i]+q.m[i*3]*v[0]+q.m[i*3+1]*v[1]+q.m[i*3+2]*v[2]);
+ const views=li===0?[1,-1]:[1,-1];
+ function view(mirror){
+  const bounds=(li===0?[[-100,-45,-65],[100,175,245]]:[[-110,-100,-90],[110,345,90]]);
+  const corners=[bounds[0][0],bounds[1][0]].flatMap(x=>[bounds[0][1],bounds[1][1]].flatMap(y=>[bounds[0][2],bounds[1][2]].map(z=>project([x,y,z],mirror))));
+  const minX=Math.min(...corners.map(p=>p[0])),maxX=Math.max(...corners.map(p=>p[0])),minY=Math.min(...corners.map(p=>p[1])),maxY=Math.max(...corners.map(p=>p[1]));
+  const sc=Math.min(168/(maxX-minX),225/(maxY-minY)), ox=(180-(maxX-minX)*sc)/2-minX*sc,oy=(230-(maxY-minY)*sc)/2-minY*sc+8;
+  const pp=(q,v)=>project(world(q,v),mirror).map((a,i)=>a*sc+(i?oy:ox));
+  const line=(q,a,b,c,w)=>{let A=pp(q,a),B=pp(q,b);return '<path d="M'+A.join(' ')+' L'+B.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'};
+  const hole=(q,v)=>{let A=pp(q,v);return '<circle cx="'+A[0]+'" cy="'+A[1]+'" r="'+Math.max(1.4,sc*4.6)+'" fill="#f8faf8" stroke="#52636c" stroke-width=".55"/>'};
+  const draw=(q)=>{
+   let col=q.fresh?'#2d8ab8':'#a7b3b9',dark=q.fresh?'#126185':'#677780', b='', k=q.k;
+   if(k==='frame'){for(let x of [-40,40]){b+=line(q,[x,0,-60],[x,0,60],dark,20*sc);b+=line(q,[x,0,-60],[x,0,60],col,16*sc)}for(let z of [-60,60]){b+=line(q,[-40,0,z],[40,0,z],dark,20*sc);b+=line(q,[-40,0,z],[40,0,z],col,16*sc)}for(let z=-60;z<=60;z+=20)for(let x=-40;x<=40;x+=20)if(Math.abs(z)===60||Math.abs(x)===40)b+=hole(q,[x,0,z]);}
+   else if(k.startsWith('beam')){let n=+k.slice(4),a=(n-1)*10;b+=line(q,[0,0,-a],[0,0,a],dark,20*sc)+line(q,[0,0,-a],[0,0,a],col,16*sc);for(let z=-a;z<=a;z+=20)b+=hole(q,[0,0,z]);}
+   else if(k==='motor'){let a=pp(q,[0,0,10]),z=pp(q,[0,0,165]);b+=line(q,[0,0,10],[0,0,165],'#53636b',62*sc)+line(q,[0,0,10],[0,0,165],q.fresh?'#d9edf5':'#e2e7e8',56*sc);b+=line(q,[-25,40,30],[-25,40,70],col,19*sc)+line(q,[25,40,30],[25,40,70],col,19*sc);for(let x of [-30,30])for(let z of [30,70])b+=hole(q,[x,40,z]);b+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+10*sc+'" fill="#d9554e" stroke="#34434a"/>'; }
+   else if(k==='pin'){b+=line(q,[-20,0,0],[20,0,0],q.fresh?'#126185':'#343e45',Math.max(2,7*sc));}
+   else if(k.startsWith('ax')){let n=+k.slice(2);b+=line(q,[-n*10,0,0],[n*10,0,0],q.fresh?'#2d8ab8':'#343e45',Math.max(2,6*sc));}
+   else if(k==='bush'||k==='half'){let l=k==='half'?5:10;b+=line(q,[0,0,-l],[0,0,l],k==='half'?'#d5a92f':col,15*sc);}
+   return b;
+  };
+  return all.slice().sort((a,b)=>(a.p[2]*.7-a.p[0]*mirror*.5)-(b.p[2]*.7-b.p[0]*mirror*.5)).map(draw).join('')+txt(90,249,mirror===1?'Вид с одной стороны':'Вид с другой стороны',10);
+ }
+ return svg(views.map((v,i)=>'<g transform="translate('+(i*180)+' 0)">'+view(v)+'</g>').join('')+'<path d="M180 10V245" stroke="#dbe4df"/>'+txt(180,12,'Синим — новые детали',10),undefined,'stepimage');
+}
+function addMountSteps(arr,li){let steps=motorMounts[li].map((s,i)=>{const add={};for(const q of s.parts)add[q.k]=(add[q.k]||0)+1;return {t:s.t,add,draw:()=>mountDraw(li,i),tip:s.tip};});arr.unshift(...steps);}
+
+W.splice(W.length-4,4);
+step(W,'Вставь ось 5L в красный выход закреплённого мотора.',{ax5:1},()=>windSide(1),'Вставляет взрослый при отключённом питании.');
+step(W,'Надень втулку на ось.',{bush:1},()=>windSide(2));
+step(W,'Надень готовые лопасти на ось.',{},()=>windSide(3));
+step(W,'Закрепи ротор второй втулкой.',{bush:1},()=>windSide(4),'Убедись, что ротор не задевает корпус и стойку.');
+C.splice(0,10);
+C.pop();
+C.unshift(
+ {t:'Вставь ось 5L сверху в отверстие 5 и надень маленькую шестерёнку.',add:{ax5:1,g8:1},draw:()=>baseTop(0,2,0,1),tip:'Ось входит в закреплённый мотор снизу; верх выступает над шестернёй.'},
+ {t:'Вставь ось 6L в отверстие 7, закрепи снизу полувтулкой.',add:{ax6:1,half:1},draw:()=>baseTop(0,2,0,1),tip:'Второй вал должен вращаться свободно.'},
+ {t:'Надень большую шестерёнку.',add:{g24:1},draw:()=>baseTop(0,2,0,2),tip:'Межосевое расстояние — два отверстия (16 мм).'},
+ {t:'Надень серую втулку над большой шестерёнкой.',add:{bush:1},draw:()=>baseSide(5),tip:'Втулка оставляет зазор между шестернёй и сиденьями.'}
+);
+addMountSteps(W,0);addMountSteps(C,1);
+const lessons=[{name:'Мельница',date:'9 декабря 2026',sub:'Прямой привод · симметрия',mission:'Построй мельницу с тремя одинаковыми лопастями. Пусть она оживёт!',steps:W,cover:()=>windView(3,3,3),experiments:['Предскажи, в какую сторону повернутся лопасти. Папа меняет знак скорости в программе.','Сравни короткие запуски на 10% и 20% мощности EV3-G (или 45°/с и 90°/с в Pybricks).','После остановки найди три одинаковых лопасти. Сними все три зелёные балки и сравни форму.'],parent:'Собрать две боковые рамы и длинные лыжи по первым 13 шагам; двигатель крепится четырьмя пинами в штатных боковых отверстиях. Две поперечные оси со втулками связывают опоры. Проверить устойчивость, глубину посадки оси, зазор лопастей и отсутствие перекоса. Перед включением отключённый мотор должен быть прочно зафиксирован; если есть люфт или детали не совпадают, не запускать.'},{name:'Карусель',date:'13 декабря 2026',sub:'Шестерёнки · отношение 3:1',mission:'Построй аттракцион, который крутится медленнее мотора.',steps:C,cover:()=>baseTop(2,2,2,2,true),experiments:['При отключённом моторе поверни маленькую шестерёнку рукой три раза. Большая сделает примерно один оборот.','Посмотри, в одну или разные стороны вращаются шестерёнки.','После остановки отметь цветом одно сиденье и посчитай обороты.'],parent:'Сначала собрать две башни из рам 5×7, усилить их вертикальными балками и связать поперечными осями и прямоугольными ножками. Мотор снизу присоединяется двумя пинами к нижней балке редуктора. Вверху оси в отверстиях 5 и 7. Проверить устойчивость, зацепление зубьев, зазоры, прочность крепления и свободный доступ кабеля. Если соединения не совпадают или каркас качается, не запускать.'}];
 function bom(l){let out={};for(const s of l.steps)for(const [k,n] of Object.entries(s.add))out[k]=(out[k]||0)+n;return {...out,brick:1,cable:1}}
 const count=l=>Object.entries(bom(l)).filter(([k])=>!['motor','brick','cable'].includes(k)).reduce((a,[,n])=>a+n,0);
-let state={view:'home',lesson:0,step:0};const app=document.querySelector('#app');let saved={};try{saved=JSON.parse(localStorage.getItem('stem-junior-v01')||'{}')}catch{};function save(){try{localStorage.setItem('stem-junior-v01',JSON.stringify(saved))}catch{}}function go(view,lesson=state.lesson){state={view,lesson,step:view==='build'?Math.min(saved[lesson]?.step||0,lessons[lesson].steps.length):0};render();window.scrollTo(0,0)}function next(delta){state.step=Math.max(0,Math.min(lessons[state.lesson].steps.length,state.step+delta));saved[state.lesson]={...saved[state.lesson],step:state.step};save();render();window.scrollTo(0,0)}
-function home(){return `<section class="hero"><p class="eyebrow">Модуль 01 / Машины, которые оживают</p><h1>Собирай.<br>Исследуй. Изобретай.</h1><p>Домашняя лаборатория · 5–7 лет · LEGO Technic + EV3</p><p class="muted">Два первых урока. Сначала собираем по картинкам, потом запускаем механизм.</p></section><div class="grid">${lessons.map((l,i)=>`<article class="lesson"><span class="eyebrow">Урок 0${i+1} · ${l.date}</span>${l.cover()}<h2>${l.name}</h2><p>${l.sub}</p><small>${count(l)} деталей + EV3 · ${l.steps.length} шагов · 30–40 мин</small><span class="tag">${saved[i]?.step===l.steps.length?'Сборка завершена':'Прототип · нужна проверка папой'}</span><button class="primary" onclick="go('parts',${i})">Открыть урок</button></article>`).join('')}</div>`}
-function overview(l){return `<section class="panel"><p class="eyebrow">Урок 0${state.lesson+1} · ${l.date}</p><h1>${l.name}</h1><p class="steptext">${l.mission}</p>${l.cover()}<h2>Найди детали</h2>${parts(bom(l))}<p><a href="models/${state.lesson?'02-carousel':'01-windmill'}.ldr" download>Скачать цифровую модель (.ldr)</a></p><div class="note">Папа заранее проверяет модель. Цвет деталей можно менять. Мотор, блок и кабель не входят в число механических деталей.</div><div class="actions"><button onclick="go('parent')">Для папы</button><button class="primary" onclick="go('build')">${saved[state.lesson]?.step?'Продолжить':'Начать сборку'} →</button></div></section>`}
+let state={view:'home',lesson:0,step:0};const app=document.querySelector('#app');let saved={};try{saved=JSON.parse(localStorage.getItem('stem-junior-v03')||'{}')}catch{};function save(){try{localStorage.setItem('stem-junior-v03',JSON.stringify(saved))}catch{}}function go(view,lesson=state.lesson){state={view,lesson,step:view==='build'?Math.min(saved[lesson]?.step||0,lessons[lesson].steps.length):0};render();window.scrollTo(0,0)}function next(delta){state.step=Math.max(0,Math.min(lessons[state.lesson].steps.length,state.step+delta));saved[state.lesson]={...saved[state.lesson],step:state.step};save();render();window.scrollTo(0,0)}
+function home(){return `<section class="hero"><p class="eyebrow">Модуль 01 / Машины, которые оживают</p><h1>Собирай.<br>Исследуй. Изобретай.</h1><p>Домашняя лаборатория · 5–7 лет · LEGO Technic + EV3</p><p class="muted">Два первых урока. Сначала собираем по картинкам, потом запускаем механизм.</p></section><div class="grid">${lessons.map((l,i)=>`<article class="lesson"><span class="eyebrow">Урок 0${i+1} · ${l.date}</span>${l.cover()}<h2>${l.name}</h2><p>${l.sub}</p><small>${count(l)} деталей + EV3 · ${l.steps.length} шагов · ${i===0?'35–50':'45–60'} мин</small><span class="tag">${saved[i]?.step===l.steps.length?'Сборка завершена':'Прототип · нужна проверка папой'}</span><button class="primary" onclick="go('parts',${i})">Открыть урок</button></article>`).join('')}</div>`}
+function overview(l){return `<section class="panel"><p class="eyebrow">Урок 0${state.lesson+1} · ${l.date}</p><h1>${l.name}</h1><p class="steptext">${l.mission}</p>${l.cover()}<h2>Найди детали</h2>${parts(bom(l))}<p><a href="models/${state.lesson?'02-carousel':'01-windmill'}.ldr" download>Скачать цифровую модель (.ldr)</a></p><div class="note">Папа заранее проверяет модель. Цвет деталей можно менять. Для карусели нужны четыре рамы 5×7 — используем также ресурсный набор. Мотор, блок и кабель не входят в число механических деталей. Крепление входит.</div><div class="actions"><button onclick="go('parent')">Для папы</button><button class="primary" onclick="go('build')">${saved[state.lesson]?.step?'Продолжить':'Начать сборку'} →</button></div></section>`}
 function build(l){let i=state.step;if(i===l.steps.length)return `<section class="panel"><p class="eyebrow">Миссия выполнена</p><h1>Ты собрала ${state.lesson?'карусель':'мельницу'}!</h1>${l.cover()}<h2>Время экспериментов</h2><ol>${l.experiments.map(x=>`<li>${x}</li>`).join('')}</ol><div class="note">Все изменения деталей — только при остановленном и отключённом моторе. Запуск делает папа.</div><div class="actions"><button onclick="next(-1)">← Назад</button><button class="primary" onclick="go('parent')">Записать результат</button></div></section>`;let s=l.steps[i];return `<section class="panel"><div class="stephead"><span class="eyebrow">${l.name} · шаг ${i+1} из ${l.steps.length}</span><button onclick="go('parts')">Детали</button></div><div class="progress"><i style="width:${100*(i+1)/l.steps.length}%"></i></div><p class="steptext">${s.t}</p>${s.draw()}${Object.keys(s.add).length?parts(s.add):''}<p class="muted">${s.tip}</p><div class="actions"><button ${i===0?'disabled':''} onclick="next(-1)">← Назад</button><button class="primary" onclick="next(1)">${i===l.steps.length-1?'Готово!':'Дальше →'}</button></div></section>`}
-function parent(l){let v=saved[state.lesson]||{};return `<section class="panel"><p class="eyebrow">Методичка для папы</p><h1>${l.name}</h1><div class="actions">${lessons.map((x,i)=>`<button class="${state.lesson===i?'active':''}" onclick="go('parent',${i})">${x.name}</button>`).join('')}</div><h3>Цифровая модель (LDraw)</h3><p><a class="button" href="models/${state.lesson?'02-carousel':'01-windmill'}.ldr" download>Скачать .ldr</a></p><p class="muted">Модель содержит механические детали и шаги, без мотора и опор взрослого. Открой в LeoCAD или LDView с библиотекой LDraw. Геометрия требует проверки; схемы сайта не являются 3D-рендерами.</p><h3>Подготовка (до занятия)</h3><p>${l.parent}</p><div class="note"><b>Безопасность:</b> взрослый управляет запуском, волосы и пальцы вдали от вращающихся деталей. Только лёгкие детали, короткие включения, без удерживания вращающегося ротора. При заедании немедленно выключить. Схемы условные, физически не проверены.</div><h3>Сценарий 30–40 минут</h3><ol><li>Миссия и поиск деталей — 5 мин.</li><li>Самостоятельная сборка — 15–20 мин. Не показывать решение сразу: «Сколько отверстий?», «Как повернуть деталь?»</li><li>Проверка, запуск и опыты — 8–10 мин.</li><li>Обсуждение и запись результата — 3 мин.</li></ol><h3>Запуск EV3</h3><p>Подключи средний мотор к порту A. В EV3-G: блок Medium Motor → On for Seconds → A → Power 10–20 → 2 секунды → Brake at End. При необходимости меняй знак мощности. Это параметры программы, а не готовый файл EV3-G. Если используешь Pybricks MicroPython 2.x, <a href="ev3_pybricks.py" download>скачай исходник</a>: короткий запуск 45°/с на 2 секунды, порт A. Мощность EV3-G и скорость Pybricks — разные величины.</p><h3>Эксперименты</h3><ul>${l.experiments.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Дневник</h3>${[['search','Поиск деталей'],['reading','Чтение инструкции'],['orientation','Ориентация деталей'],['fix','Исправление ошибок'],['understand','Понимание механизма']].map(([k,t])=>`<label>${t}<select data-key="${k}"><option value="">Не оценивали</option>${['Самостоятельно','После подсказки','С помощью папы'].map(x=>`<option ${v[k]===x?'selected':''}>${x}</option>`).join('')}</select></label>`).join('')}<label>Заметки<textarea id="notes" placeholder="Что получилось? Где нужна помощь?"></textarea></label><p class="muted">Дневник хранится только в этом браузере, без аккаунта.</p><div class="actions"><button onclick="go('parts')">К уроку</button><button onclick="printLesson()">Печатать инструкцию</button><button onclick="exportNotes()">Скачать дневник</button></div><h3 style="margin-top:20px">Источники</h3><p><a href="https://brickset.com/inventories/45544-1">Каталог деталей EV3 45544</a> · <a href="https://education.lego.com/en-us/product-resources/mindstorms-ev3/downloads/building-instructions/">LEGO Education EV3</a></p></section>`}
+function parent(l){let v=saved[state.lesson]||{};return `<section class="panel"><p class="eyebrow">Методичка для папы</p><h1>${l.name}</h1><div class="actions">${lessons.map((x,i)=>`<button class="${state.lesson===i?'active':''}" onclick="go('parent',${i})">${x.name}</button>`).join('')}</div><h3>Цифровая модель (LDraw)</h3><p><a class="button" href="models/${state.lesson?'02-carousel':'01-windmill'}.ldr" download>Скачать .ldr</a></p><p class="muted">Модель содержит механические детали, мотор EV3 и LEGO-стойку; электронный блок и кабель не входят. Открой в LeoCAD или LDView с библиотекой LDraw. Геометрия требует проверки; схемы сайта не являются 3D-рендерами.</p><h3>Подготовка (до занятия)</h3><p>${l.parent}</p><div class="note"><b>Безопасность:</b> взрослый управляет запуском, волосы и пальцы вдали от вращающихся деталей. Только лёгкие детали, короткие включения, без удерживания вращающегося ротора. При заедании немедленно выключить. Схемы условные, физически не проверены.</div><h3>Сценарий занятия: 35–60 минут (можно разбить на два этапа)</h3><ol><li>Миссия и поиск деталей — 5 мин.</li><li>Самостоятельная сборка — 15–20 мин. Не показывать решение сразу: «Сколько отверстий?», «Как повернуть деталь?»</li><li>Проверка, запуск и опыты — 8–10 мин.</li><li>Обсуждение и запись результата — 3 мин.</li></ol><h3>Запуск EV3</h3><p>Подключи средний мотор к порту A. В EV3-G: блок Medium Motor → On for Seconds → A → Power 10–20 → 2 секунды → Brake at End. При необходимости меняй знак мощности. Это параметры программы, а не готовый файл EV3-G. Если используешь Pybricks MicroPython 2.x, <a href="ev3_pybricks.py" download>скачай исходник</a>: короткий запуск 45°/с на 2 секунды, порт A. Мощность EV3-G и скорость Pybricks — разные величины.</p><h3>Эксперименты</h3><ul>${l.experiments.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Дневник</h3>${[['search','Поиск деталей'],['reading','Чтение инструкции'],['orientation','Ориентация деталей'],['fix','Исправление ошибок'],['understand','Понимание механизма']].map(([k,t])=>`<label>${t}<select data-key="${k}"><option value="">Не оценивали</option>${['Самостоятельно','После подсказки','С помощью папы'].map(x=>`<option ${v[k]===x?'selected':''}>${x}</option>`).join('')}</select></label>`).join('')}<label>Заметки<textarea id="notes" placeholder="Что получилось? Где нужна помощь?"></textarea></label><p class="muted">Дневник хранится только в этом браузере, без аккаунта.</p><div class="actions"><button onclick="go('parts')">К уроку</button><button onclick="printLesson()">Печатать инструкцию</button><button onclick="exportNotes()">Скачать дневник</button></div><h3 style="margin-top:20px">Источники</h3><p><a href="https://brickset.com/inventories/45544-1">Каталог деталей EV3 45544</a> · <a href="https://education.lego.com/en-us/product-resources/mindstorms-ev3/downloads/building-instructions/">LEGO Education EV3</a></p></section>`}
 function printLesson(){let l=lessons[state.lesson];document.querySelector('#printall').innerHTML=`<h1>${l.name}</h1><p>${l.mission}</p>${parts(bom(l))}${l.steps.map((s,i)=>`<section class="printpage"><h3>${i+1}. ${s.t}</h3>${s.draw()}<p>${Object.entries(s.add).map(([k,n])=>n+' × '+P[k][0]).join(' · ')}</p><p>${s.tip}</p></section>`).join('')}<h3>Для взрослого</h3><p>${l.parent}</p>`;window.print()}
 function exportNotes(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}));a.download='stem-junior-diary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function render(){let l=lessons[state.lesson];app.innerHTML=state.view==='home'?home():state.view==='parts'?overview(l):state.view==='build'?build(l):parent(l);document.querySelector('#home').classList.toggle('active',state.view==='home');document.querySelector('#adult').classList.toggle('active',state.view==='parent');if(state.view==='parent'){const notes=document.querySelector('#notes');notes.value=saved[state.lesson]?.notes||'';notes.oninput=()=>{saved[state.lesson]={...saved[state.lesson],notes:notes.value};save()};app.querySelectorAll('select').forEach(el=>el.onchange=()=>{saved[state.lesson]={...saved[state.lesson],[el.dataset.key]:el.value};save()})}}
