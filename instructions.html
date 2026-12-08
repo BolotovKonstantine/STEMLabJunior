@@ -44,6 +44,7 @@ function normalizeRef(name){
   return name;
 }
 function pathsFor(name){
+  if(name==='empty.dat')return ['p/empty.dat'];
   if(name.startsWith('parts/')||name.startsWith('p/')||name.startsWith('models/'))return [name];
   if(name.includes('/'))return ['p/'+name,'parts/'+name,name];
   return ['parts/'+name,'p/'+name,name,'models/'+name];
@@ -64,9 +65,16 @@ async function resolveText(name,paths,valid){
   console.error('LDraw lookup',name,errors);
   throw Error('Не загружен файл LDraw '+name);
 }
+// empty.dat is an official intentionally geometry-free LDraw primitive.
+function validPartText(name,text){
+  if(/^\s*[1-5]\s+/m.test(text))return true;
+  return (name==='empty.dat'||name==='p/empty.dat')&&
+    /^0\s+Name:\s+empty\.dat\s*$/mi.test(text)&&
+    /^0\s+!LDRAW_ORG\s+Primitive\b/m.test(text);
+}
 function getPartText(name){
   if(!rawCache.has(name)){
-    const promise=resolveText(name,pathsFor(name),s=>/^\s*[1-5]\s+/m.test(s));
+    const promise=resolveText(name,pathsFor(name),s=>validPartText(name,s));
     rawCache.set(name,promise);
     promise.catch(()=>rawCache.delete(name));
   }
