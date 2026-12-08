@@ -8,7 +8,7 @@
 </head><body><header><b>STEM LAB JUNIOR · 3D</b><a href="index.html">← Все уроки</a></header><main><section class="panel">
 <div class="top"><h1 id="title">Мельница</h1><select id="lesson" aria-label="Урок"><option value="0">01 · Мельница</option><option value="1">02 · Карусель</option></select></div>
 <p class="small">Инженерный прототип. До занятия взрослый проверяет все соединения, устойчивость и зазоры. Электропитание отключено при сборке.</p>
-<div id="status" class="status" role="status">Загружаем геометрию деталей LDraw… Для первого открытия нужен интернет и WebGL.</div>
+<div id="status" class="status" role="status">Загружаем полную геометрию LDraw и её зависимости… Для первого открытия нужен интернет и WebGL.</div>
 <div id="instruction" hidden><div class="top"><span id="counter" class="stepnum"></span><button id="restart">Сначала</button></div><div class="progress"><i id="progress"></i></div><h2 id="action"></h2>
 <b>Возьми детали:</b><div id="parts" class="parts"></div>
 <div id="stage" class="stage" aria-label="Интерактивная модель сборки"></div>
@@ -32,8 +32,75 @@ const words=[
 ['Возьми первую раму','Добавь соединительный пин','Установи вторую раму','Добавь два пина в верхнюю раму','Добавь два пина в нижнюю раму','Усиль стойку длинной балкой','Возьми третью раму','Добавь соединительный пин','Установи четвёртую раму','Добавь два пина в верхнюю раму','Добавь два пина в нижнюю раму','Усиль вторую стойку балкой','Продень поперечную ось','Надень две полувтулки','Продень вторую поперечную ось','Надень две полувтулки','Добавь пин снизу первой стойки','Прикрепи первую ножку','Добавь пин снизу второй стойки','Прикрепи вторую ножку','Добавь два пина в ножки','Соедини ножки поперечной балкой','Добавь два пина с другой стороны','Соедини ножки второй балкой','Добавь два верхних пина','Установи балку редуктора','Добавь два крепёжных пина','Присоедини мотор снизу','Добавь два пина сверху','Установи вторую балку редуктора','Добавь ось и маленькую шестерню','Добавь вторую ось и полувтулку','Надень большую шестерню','Добавь серую втулку','Возьми трёхлучевую ступицу','Надень первый соединитель','Надень второй соединитель','Надень третий соединитель','Добавь первое сиденье с пином','Добавь второе сиденье с пином','Добавь третье сиденье с пином','Закрепи ступицу полувтулкой']
 ];
 function parseModel(text){const steps=[];let current=[];for(const raw of text.split(/\r?\n/)){const s=raw.trim();if(/^0 STEP(?:\s|$)/.test(s)){if(current.length)steps.push(current);current=[];continue}if(!/^1\s/.test(s))continue;const a=s.split(/\s+/);if(a.length!==15||a.slice(1,14).some(x=>!Number.isFinite(Number(x))))throw Error('Некорректная строка LDraw');current.push({id:a[14].replace(/\.dat$/i,''),color:a[1],pos:a.slice(2,5).map(Number),m:a.slice(5,14).map(Number)})}if(current.length)steps.push(current);if(!steps.length)throw Error('В модели нет шагов');return steps}
-const base='https://cdn.jsdelivr.net/gh/kulits/ldraw-parts@master/ldraw/';
-const loader=new LDrawLoader();loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);loader.setPartsLibraryPath(base);
+const mirror='https://raw.githubusercontent.com/kulits/ldraw-parts/master/ldraw/';
+const cdn='https://cdn.jsdelivr.net/gh/kulits/ldraw-parts@master/ldraw/';
+const local=new URL('ldraw/',location.href).href;
+let sources=[mirror,cdn];
+const rawCache=new Map();
+function normalizeRef(name){
+  name=name.trim().replace(/\\/g,'/').toLowerCase();
+  if(name.startsWith('s/'))return 'parts/'+name;
+  if(name.startsWith('48/'))return 'p/'+name;
+  return name;
+}
+function pathsFor(name){
+  if(name.startsWith('parts/')||name.startsWith('p/')||name.startsWith('models/'))return [name];
+  if(name.includes('/'))return ['p/'+name,'parts/'+name,name];
+  return ['parts/'+name,'p/'+name,name,'models/'+name];
+}
+async function fetchText(url){
+  const res=await fetch(url,{signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw Error('HTTP '+res.status+' '+url);
+  return await res.text();
+}
+async function resolveText(name,paths,valid){
+  const errors=[];
+  for(const path of paths){
+    for(const source of sources){
+      try{const text=await fetchText(source+path);if(!valid(text))throw Error('Некорректный LDraw');return text}
+      catch(e){errors.push(source+path+': '+e.message)}
+    }
+  }
+  console.error('LDraw lookup',name,errors);
+  throw Error('Не загружен файл LDraw '+name);
+}
+function getPartText(name){
+  if(!rawCache.has(name)){
+    const promise=resolveText(name,pathsFor(name),s=>/^\s*[1-5]\s+/m.test(s));
+    rawCache.set(name,promise);
+    promise.catch(()=>rawCache.delete(name));
+  }
+  return rawCache.get(name);
+}
+async function initMaterials(){
+  try{
+    const config=await fetchText(local+'LDConfig.ldr');
+    if(/^0 !COLOUR /m.test(config))sources=[local,mirror,cdn];
+  }catch{}
+  const text=await resolveText('LDConfig.ldr',['LDConfig.ldr'],s=>/^0 !COLOUR /m.test(s));
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  try{await loader.preloadMaterials(url);loader.addDefaultMaterials()}finally{URL.revokeObjectURL(url)}
+}
+async function collectPart(name,seen){
+  if(seen.has(name))return;
+  seen.set(name,null);
+  const text=await getPartText(name);
+  if(/^\s*0 FILE /m.test(text))throw Error('Неожиданный вложенный MPD '+name);
+  const deps=new Set();
+  for(const line of text.split(/\r?\n/)){
+    const a=line.trim().split(/\s+/);
+    if(a[0]==='1'&&a.length>=15)deps.add(normalizeRef(a.slice(14).join(' ')));
+  }
+  seen.set(name,text);
+  await Promise.all([...deps].map(dep=>collectPart(dep,seen)));
+}
+async function packedPart(p){
+  const name=normalizeRef(p.id+'.dat'),seen=new Map();
+  await collectPart(name,seen);
+  if([...seen.values()].some(t=>t===null))throw Error('Неполная геометрия '+name);
+  return '0 FILE preview.ldr\n0 Part preview\n1 '+p.color+' 0 0 0 1 0 0 0 1 0 0 0 1 '+name+'\n'+[...seen].map(([n,t])=>'0 FILE '+n+'\n'+t.trim()+'\n').join('');
+}
+const loader=new LDrawLoader();loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);loader.setPartsLibraryPath(mirror);
 const cache=new Map(), thumbs=new Map();let renderer,thumbRenderer,scene,camera,controls,root,all=[],steps=[],index=0,li=0,serial=0,only=false,fullColors=false,markers=[],materials;
 const flip=new THREE.Matrix4().makeRotationX(Math.PI);
 const direction=new THREE.Vector3(1,.75,1).normalize();
@@ -41,7 +108,7 @@ const muted=new THREE.MeshStandardMaterial({color:0xbac6cc,roughness:.7,metalnes
 const mutedLine=new THREE.LineBasicMaterial({color:0x899aa3});
 function makeScene(){const s=new THREE.Scene();s.background=new THREE.Color(0xfafcfd);s.add(new THREE.HemisphereLight(0xffffff,0x8293a1,2.1));for(const [x,y,z,p] of [[3,5,-4,3],[-3,2,5,1.3]]){const light=new THREE.DirectionalLight(0xffffff,p);light.position.set(x,y,z);s.add(light)}return s}
 function setup(){renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;$('stage').append(renderer.domElement);scene=makeScene();root=new THREE.Group();scene.add(root);camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10000);camera.position.copy(direction.clone().multiplyScalar(600));controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.enablePan=true;controls.addEventListener('change',draw);thumbRenderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});thumbRenderer.setSize(240,180);thumbRenderer.outputColorSpace=THREE.SRGBColorSpace;new ResizeObserver(()=>{if(!$('instruction').hidden)resize()}).observe($('stage'))}
-function modelPart(p){const key=p.id+'-'+p.color;if(!cache.has(key)){cache.set(key,(async()=>{const line='0 Part preview\n1 '+p.color+' 0 0 0 1 0 0 0 1 0 0 0 1 '+p.id+'.dat\n';const url=URL.createObjectURL(new Blob([line],{type:'text/plain'}));try{const g=await loader.loadAsync(url);let meshes=0;g.traverse(n=>{if(n.isMesh)meshes++});if(!meshes)throw Error('Нет геометрии '+p.id);return g}finally{URL.revokeObjectURL(url)}})())}return cache.get(key)}
+function modelPart(p){const k=p.id+'-'+p.color;if(!cache.has(k)){const promise=(async()=>{const packed=await packedPart(p);const g=await new Promise((resolve,reject)=>loader.parse(packed,resolve,reject));let meshes=0;g.traverse(n=>{if(n.isMesh&&n.geometry?.attributes?.position?.count>0)meshes++});if(!meshes)throw Error('Нет геометрии '+p.id);return g})();cache.set(k,promise);promise.catch(()=>cache.delete(k))}return cache.get(k)}
 function createInstance(p,g){const obj=new THREE.Group();obj.add(g.clone(true));const m=new THREE.Matrix4().set(p.m[0],p.m[1],p.m[2],p.pos[0],p.m[3],p.m[4],p.m[5],p.pos[1],p.m[6],p.m[7],p.m[8],p.pos[2],0,0,0,1);obj.applyMatrix4(flip.clone().multiply(m));obj.traverse(n=>{if(n.isMesh||n.isLineSegments)n.userData.originalMaterial=n.material});return obj}
 function key(p){return p.id+'-'+p.color}
 function boxOf(objects){const b=new THREE.Box3();for(const o of objects)b.union(new THREE.Box3().setFromObject(o));return b}
@@ -57,7 +124,7 @@ for(const m of markers)m.el.remove();markers=[];const counts=new Map();
 for(const p of all){const fresh=p.step===index;p.obj.visible=p.step<=index&&(!only||fresh);p.obj.traverse(n=>paint(n,fresh));if(fresh){const k=key(p);if(!counts.has(k))counts.set(k,{p,n:0,num:counts.size+1});const q=counts.get(k);q.n++;const el=document.createElement('span');el.className='marker';el.textContent=q.num;$('stage').append(el);markers.push({obj:p.obj,el})}}
 $('parts').replaceChildren();for(const {p,n,num} of counts.values()){const el=document.createElement('div');el.className='part';const im=document.createElement('img');im.src=thumbs.get(key(p));im.alt=names[p.id]||p.id;const t=document.createElement('div');const a=document.createElement('b');a.className='qty';a.textContent=n+' ×';const b=document.createElement('div');b.textContent=num+'. '+(names[p.id]||p.id);const c=document.createElement('small');c.textContent=p.id;t.append(a,b,c);el.append(im,t);$('parts').append(el)}
 $('tip').textContent=li===0&&index>=13&&index<=25?'Лопасти сначала собирай отдельно от мотора. На экране показано их проектное положение.':li===1&&index>=34&&index<=40?'Собери вращающуюся часть отдельно, затем установи на ось.':'Сравни число отверстий и положение новых деталей с моделью. Если место скрыто, поверни сборку.';fit(false,direction.clone());}
-async function loadLesson(i){const run=++serial;li=i;steps=[];all=[];$('title').textContent=titles[i];$('lesson').value=String(i);$('download').href='models/'+files[i]+'.ldr';$('instruction').hidden=true;$('status').hidden=false;$('status').textContent='Загружаем геометрию деталей LDraw…';try{if(!renderer)setup();if(!materials)materials=loader.preloadMaterials(base+'LDConfig.ldr');await materials;const response=await fetch('models/'+files[i]+'.ldr');if(!response.ok)throw Error('Файл модели недоступен');const parsed=parseModel(await response.text());if(parsed.length!==words[i].length)throw Error('Число шагов модели не совпадает с инструкцией');const entries=parsed.flatMap((s,step)=>s.map(p=>({...p,step})));const unique=[...new Map(entries.map(p=>[key(p),p])).values()];for(let j=0;j<unique.length;j++){if(run!==serial)return;const p=unique[j],g=await modelPart(p);thumbnail(p,g);$('status').textContent='Детали LDraw: '+(j+1)+' из '+unique.length}const instances=[];for(const p of entries)instances.push({...p,obj:createInstance(p,await modelPart(p))});if(run!==serial)return;for(const m of markers)m.el.remove();markers=[];root.clear();all=instances;steps=parsed;for(const p of all)root.add(p.obj);index=0;try{index=Number(localStorage.getItem('stem-3d-step-'+i))||0}catch{}only=false;fullColors=false;$('status').hidden=true;$('instruction').hidden=false;resize();show()}catch(e){if(run!==serial)return;$('status').textContent='Не удалось открыть 3D-модель: '+e.message+'. Проверь интернет, WebGL и доступ к CDN. Не используйте неполную модель для сборки.';$('instruction').hidden=true;console.error(e)}}
+async function loadLesson(i){const run=++serial;li=i;steps=[];all=[];$('title').textContent=titles[i];$('lesson').value=String(i);$('download').href='models/'+files[i]+'.ldr';$('instruction').hidden=true;$('status').hidden=false;$('status').textContent='Загружаем геометрию деталей LDraw…';try{if(!renderer)setup();if(!materials){materials=initMaterials();materials.catch(()=>{materials=null})}await materials;const response=await fetch('models/'+files[i]+'.ldr');if(!response.ok)throw Error('Файл модели недоступен');const parsed=parseModel(await response.text());if(parsed.length!==words[i].length)throw Error('Число шагов модели не совпадает с инструкцией');const entries=parsed.flatMap((s,step)=>s.map(p=>({...p,step})));const unique=[...new Map(entries.map(p=>[key(p),p])).values()];for(let j=0;j<unique.length;j++){if(run!==serial)return;const p=unique[j],g=await modelPart(p);thumbnail(p,g);$('status').textContent='Детали LDraw: '+(j+1)+' из '+unique.length}const instances=[];for(const p of entries)instances.push({...p,obj:createInstance(p,await modelPart(p))});if(run!==serial)return;for(const m of markers)m.el.remove();markers=[];root.clear();all=instances;steps=parsed;for(const p of all)root.add(p.obj);index=0;try{index=Number(localStorage.getItem('stem-3d-step-'+i))||0}catch{}only=false;fullColors=false;$('status').hidden=true;$('instruction').hidden=false;resize();show()}catch(e){if(run!==serial)return;$('status').textContent='Не удалось открыть 3D-модель: '+e.message+'. Проверь доступ к GitHub Raw и CDN; точный файл указан выше, подробности в консоли. Не используйте неполную модель для сборки.';$('instruction').hidden=true;console.error(e)}}
 $('lesson').onchange=e=>loadLesson(Number(e.target.value));$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{if(index===steps.length-1){$('tip').textContent='Сборка по цифровой модели завершена. Папа проверяет все соединения, устойчивость и свободное вращение. Не подключай мотор до проверки.';return}index++;show()};$('restart').onclick=()=>{index=0;show()};$('front').onclick=()=>fit(false,new THREE.Vector3(0,.15,1).normalize());$('back').onclick=()=>fit(false,new THREE.Vector3(0,.15,-1).normalize());$('top').onclick=()=>fit(false,new THREE.Vector3(0,1,.05).normalize());$('zoom').onclick=()=>fit(true);$('fit').onclick=()=>fit();$('new').onclick=()=>{only=!only;show()};$('colors').onclick=()=>{fullColors=!fullColors;show()};
 loadLesson(new URLSearchParams(location.search).get('lesson')==='1'?1:0);
 </script>
