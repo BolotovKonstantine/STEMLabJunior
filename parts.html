@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Детали · STEM Lab Junior</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#172b36;background:#f4f6f0;font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:1080px;margin:auto;padding:18px 22px}
+header,nav,.line,.controls,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.meta{justify-content:space-between}
+a{color:#145c70}header a,nav a,.start{text-decoration:none;font-weight:750}
+button,input{font:inherit}
+button,nav a,.start{border:0;border-radius:12px;background:#e2ebe8;color:inherit;padding:11px 16px;font-weight:700;cursor:pointer}
+nav a[aria-current],.start{background:#166d83;color:white}
+:focus-visible{outline:3px solid #e4a30b;outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.15}
+h2{font-size:21px;margin:26px 0 12px}
+.hero{background:#e2efea;border-radius:20px;padding:22px}
+.hero p{margin:10px 0;color:#385463}
+progress{display:block;width:100%;height:10px;accent-color:#237952;margin:6px 0 14px}
+.controls{margin:18px 0 0}
+input[type=search]{flex:1;min-width:180px;padding:11px 14px;border:1px solid #bdceca;border-radius:12px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#237952;vertical-align:middle;cursor:pointer;margin:0}
+.controls label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+article{display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid #d5e0dc;padding:14px;break-inside:avoid}
+article:has(input:checked){border-color:#339262;box-shadow:inset 0 0 0 2px #339262}
+.meta{gap:4px}.meta b{background:#ffdf80;color:#412f00;padding:3px 10px;border-radius:8px;font-size:18px}
+small,footer,.ref{font-size:14px;color:#516875}
+.picture{padding:0;background:white;cursor:zoom-in;display:block;margin:6px 0;width:100%}
+img{display:block;width:100%;object-fit:contain}
+.picture img{height:122px}
+h3{font-size:17px;line-height:1.25;margin:0 0 4px;overflow-wrap:anywhere}
+article label{margin-top:auto;display:flex;align-items:center;gap:8px;padding:14px 0 3px;cursor:pointer;font-weight:650;color:#26564b}
+article:has(:checked) label{color:#237952}
+dialog{border:none;border-radius:18px;padding:20px;width:min(94vw,540px);color:inherit}
+dialog::backdrop{background:#102839ad}
+dialog img{margin:14px auto}
+footer{padding-bottom:40px}footer p{margin:12px 0}
+#message:not(:empty){padding:20px 0}
+@media(max-width:600px){
+ main,header,footer{padding:12px}nav{gap:6px}nav a,button,.start{padding:10px 12px;font-size:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ header{gap:6px;padding-bottom:0}nav a{font-size:14px;padding:7px 10px}
+ .hero .line{gap:4px}.hero h1{font-size:20px}.start{padding:7px 9px;font-size:14px}
+ .hero p,.hero small{font-size:13px;margin:5px 0}.hero .line small{margin:0}
+ .controls{gap:6px;font-size:14px;margin-top:8px}.controls button{font-size:13px;padding:8px}
+ .controls label{gap:4px}.controls input[type=checkbox]{width:18px;height:18px}
+ input[type=search]{font-size:16px;padding:8px}progress{margin:4px 0}h2{margin:16px 0 8px}
+ .hero{padding:12px}article{padding:10px}.picture img{height:93px}
+ h3{font-size:16px}.controls input[type=search]{flex-basis:100%}
+ .meta b{font-size:16px}.ref{font-size:13px}
+}
+@media print{
+ body{background:white;font-size:10pt}header,footer,.controls,.start,progress,dialog,.line button,#message{display:none!important}
+ main,.hero{padding:0;background:white}.grid{grid-template-columns:repeat(4,1fr);gap:6px}
+ h2{break-after:avoid;margin:10px 0 5px;font-size:13pt}h1{font-size:17pt}
+ article{padding:6px}.picture img{height:64px}h3,small,.ref,.meta b{font-size:10pt}
+ article label{padding:4px 0}input[type=checkbox]{width:14px;height:14px}
+}
+</style>
+</head>
+<body>
+<header><a href="index.html">← STEM LAB JUNIOR</a>
+<nav aria-label="Выбрать урок"><a href="?lesson=0">01 · Мельница</a><a href="?lesson=1">02 · Карусель</a></nav></header>
+<main>
+<section class="hero">
+<div class="line"><h1 id="title">Детали</h1><a id="start" class="start">К сборке →</a></div>
+<p>Нажми на рисунок для увеличения. Отмечай детали, когда соберёшь нужное количество. Цвет можно менять.</p>
+<div class="line"><strong id="summary" aria-live="polite">Загружаем список…</strong><small>Мотор учтён. Блок EV3 и кабель подготовь отдельно.</small></div>
+<progress id="progress" value="0" max="1" aria-label="Найдено деталей"></progress>
+<div class="controls">
+<input type="search" id="search" placeholder="Название, цвет или артикул" aria-label="Поиск деталей">
+<label><input type="checkbox" id="remaining">Только ненайденные</label>
+<button id="print">Печать</button><button id="reset">Сбросить</button>
+</div>
+</section>
+<p id="message" role="status"></p><div id="list"></div>
+</main>
+<footer>
+<p>Длина балок указана в отверстиях. Рисунки показаны в разном масштабе. Отметки сохраняются в этом браузере для каждого урока отдельно.</p>
+<a href="models/CHECKLIST.md?v=08">Общая таблица и проверка сборки</a>
+<p>Иллюстрации по моделям <a href="https://library.ldraw.org/">библиотеки LDraw</a> · авторы LDraw · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Независимый проект STEM Lab Junior.</p>
+</footer>
+<dialog id="zoom" aria-labelledby="caption"><div class="line"><b id="caption"></b><button id="close">Закрыть ×</button></div><img id="large" alt=""><p id="details"></p></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const lesson=new URLSearchParams(location.search).get('lesson')==='0'?0:1;
+const model=['01-windmill','02-carousel'][lesson];
+const name=['Мельница','Карусель'][lesson];
+$('title').textContent=name+' · детали';
+document.title=name+' · Список деталей';
+document.querySelectorAll('nav a')[lesson].setAttribute('aria-current','page');
+$('start').href='instructions.html?lesson='+lesson+'&v=09';
+const colors={0:'Чёрный',1:'Синий',2:'Зелёный',4:'Красный',14:'Жёлтый',15:'Белый',25:'Оранжевый',70:'Коричневый',71:'Светло-серый',72:'Тёмно-серый'};
+const groups=[
+ ['Рамы и балки','64179 32523 32316 32524 40490 32525 41239 32278'],
+ ['Пины и соединители','2780 3673 6558 15100 4274 6536 57585'],
+ ['Оси и втулки','3705 32073 3706 3737 3713 4265c 32123b'],
+ ['Шестерни и мотор','10928 3648b 99455'],
+ ['Пластины и кирпичики','3004 3070b 3022 3023 3020 3795 3034 3032 3030 3033']
+];
+const key='stem-parts-v08-'+model;
+let found=new Set();
+try{found=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const items=new Map();
+const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/[xх]/g,'×').replaceAll('л','l').replace(/\s+/g,'');
+function update(){
+ const query=normalize($('search').value.trim());
+ let count=0,total=0,visible=0;
+ for(const item of items.values()){
+   const done=found.has(item.key);
+   total+=item.qty;
+   if(done)count+=item.qty;
+   item.box.checked=done;
+   item.card.hidden=($('remaining').checked&&done)||!item.query.includes(query);
+   if(!item.card.hidden)visible++;
+ }
+ for(const section of $('list').children)section.hidden=!section.querySelector('article:not([hidden])');
+ $('summary').textContent=(count===total?'Всё готово! ':'Найдено ')+count+' из '+total;
+ $('progress').max=total;$('progress').value=count;
+ $('message').textContent=visible?'':count===total&&$('remaining').checked?'Все детали найдены. Можно переходить к сборке.':'Совпадений нет. Измени запрос или фильтр.';
+ $('reset').disabled=!count;
+}
+function save(){try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}update()}
+function card(item){
+ const {id,key,qty,title,color,first}=item;
+ const el=document.createElement('article');
+ item.card=el;
+ const description=title+' · '+color+' · '+id;
+ item.query=normalize(description);
+ el.innerHTML=`<div class="meta"><b>${qty} шт.</b><span class="ref">№ ${id}</span></div>
+ <button class="picture" aria-label="Увеличить — ${description}"><img src="parts/${key}.webp" alt="${description}" width="480" height="300"></button>
+ <h3>${title}</h3><small>${color} · шаг ${first}</small>
+ <label><input type="checkbox" aria-label="Найдено — ${description}">Найдено</label>`;
+ const image=el.querySelector('img');
+ image.addEventListener('error',()=>{setTimeout(()=>{image.src='parts/'+key+'.webp?retry=1'},400)},{once:true});
+ item.box=el.querySelector('input');
+ item.box.onchange=()=>{if(item.box.checked)found.add(key);else found.delete(key);save()};
+ el.querySelector('button').onclick=()=>{
+   $('caption').textContent=title;
+   $('large').src=el.querySelector('img').src;$('large').alt=description;
+   $('details').textContent='№ '+id+' · '+color+' · '+qty+' шт. · Впервые на шаге '+first;
+   $('zoom').showModal()
+ };
+ return el;
+}
+async function read(path){
+ const response=await fetch('models/'+path+'?v=08');
+ if(!response.ok)throw Error(path);
+ return response.text();
+}
+async function load(){
+ const [ldr,table]=await Promise.all([read(model+'.ldr'),read('CHECKLIST.md')]);
+ const names={'99455':'Средний мотор EV3'};
+ for(const line of table.split('\n')){
+   const [,id,title]=line.split('|').map(s=>s.trim());
+   if(id)names[id]=title;
+ }
+ let first=1;
+ for(const line of ldr.split(/\r?\n/)){
+   if(line.trim()==='0 STEP')first++;
+   if(!line.startsWith('1 '))continue;
+   const fields=line.trim().split(/\s+/);
+   const id=fields[14].replace(/\.dat$/i,''),code=fields[1],key=id+'-'+code;
+   if(!items.has(key))items.set(key,{key,id,qty:0,first,title:names[id]||id,color:colors[code]||code});
+   items.get(key).qty++;
+ }
+ if(!items.size)throw Error('Пустая модель');
+ for(const [heading,ids] of [...groups,['Другие детали','']]){
+   const order=ids.split(' ');
+   const rows=[...items.values()].filter(i=>!i.card&&(!ids||order.includes(i.id)));
+   if(!rows.length)continue;
+   const section=document.createElement('section');
+   section.innerHTML='<h2>'+heading+'</h2><div class="grid"></div>';
+   rows.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+   for(const row of rows)section.lastElementChild.append(card(row));
+   $('list').append(section);
+ }
+ $('search').oninput=update;$('remaining').onchange=update;
+ $('reset').onclick=()=>{if(confirm('Снять все отметки для урока «'+name+'»?')){found.clear();save()}};
+ $('print').onclick=()=>window.print();
+ $('close').onclick=()=>$('zoom').close();
+ update();
+}
+load().catch(()=>{$('summary').textContent='Не удалось загрузить список. Обнови страницу или открой общую таблицу ниже.'});
+</script>
+</body></html>
