@@ -15,7 +15,7 @@ for block in (models / "02-carousel.ldr").read_text().split("0 STEP"):
         steps.append(parts)
 
 counts = Counter(part for step in steps for part, _ in step)
-assert len(steps) == 69 and sum(counts.values()) == 88
+assert len(steps) == 77 and sum(counts.values()) == 97
 expected = Counter({"99455": 1})
 for row in (models / "CHECKLIST.md").read_text().splitlines():
     cells = [cell.strip() for cell in row.strip("|").split("|")]
@@ -52,7 +52,35 @@ assert rx - ax == 40 and rz == az
 assert position(31, "10928") == (ax, ay - 30, az)
 assert position(33, "3648b") == (rx, ay - 30, rz)
 assert position(32, "4265c") == (rx, ry + 55, rz)
-assert position(42, "32123b") == (rx, ry - 55, rz)
-assert position(35, "57585") == (rx, ry - 40, rz)
-assert ay - 40 > ry - 40 + 10
-print("OK: 69 steps, 88 parts, frame pins, gear spacing and axle ends")
+assert position(34, "3713") == (rx, ry - 20, rz)
+assert position(35, "32123b") == (rx, ry - 35, rz)
+assert position(36, "3648b") == (rx, ry - 50, rz)
+assert "57585" not in counts and "6536" not in counts
+
+
+def point(data, u, v, w):
+    # Transform local LDraw coordinates, rounding matrix precision noise.
+    return tuple(round(data[i] + sum(a*b for a, b in zip(
+        data[3+3*i:6+3*i], (u, v, w))), 2) for i in range(3))
+
+
+gear = steps[35][0][1]
+holes = {point(gear, x, y, 0) for x in (-10, 10) for y in (-10, 10)}
+pins = [data for part, data in steps[36] if part == "6558"]
+assert {point(pin, -20, 0, 0) for pin in pins} == holes
+ends = set()
+for level in range(2):
+    mounts = set()
+    for step in steps[37+level*2:39+level*2]:
+        (part, beam), = step
+        assert part == "32525"
+        mounts.update(point(beam, 0, 0, d) for d in (-100, -80))
+        ends.add(point(beam, 0, 20, 100))
+    assert mounts == {point(pin, level*20, 0, 0) for pin in pins}
+assert len(ends) == 4
+for start in (42, 51, 60, 69):
+    end = position(start, "15100")
+    ends.remove(tuple(round(x, 2) for x in end))
+    assert [part for step in steps[start-1:start+8] for part, _ in step] == [
+        "15100", "3673", "32316", "15100", "2780", "32523", "4274", "4274", "3022", "3004"]
+print("OK: 77 steps, 97 parts, frame pins, axles, four rotor mounts and four seats")
