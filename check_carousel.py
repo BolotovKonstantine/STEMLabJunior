@@ -43,6 +43,14 @@ for offset, sign in ((0, -1), (6, 1)):
             holes.append(7 + (py - by) / 20)
     assert holes == [3, 5, 10, 12]
 
+# Keep the half bushes against the frames, even on the longer front axle.
+for step, part, length, z in [(13, "3737", 10, -40), (15, "3708", 12, 40)]:
+    assert position(step, part) == (0, 300, z)
+    assert steps[step - 1][0][1][3] == 1
+    bushes = sorted(data[:3] for name, data in steps[step] if name == "4265c")
+    assert bushes == [(-95, 300, z), (95, 300, z)]
+    assert length * 10 - (bushes[1][0] + 5) == (20 if step == 15 else 0)
+
 # 20 LDraw units per Technic pitch. Y increases downwards.
 mx, my, mz = position(28, "99455")
 ax, ay, az = position(31, "3705")
