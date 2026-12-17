@@ -1,0 +1,46 @@
+0 STEM Lab Junior 03 - park barrier, draft
+0 Name: 03-barrier.ldr
+0 Author: STEM Lab Junior
+0 Prototype only - check retention, clearances and stability by hand before powered use.
+0 Motor stand copied from 01-windmill.ldr; static closed pose. Pivot at x=0, y=0, axis Z.
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 99455.dat
+0 STEP
+1 0 -30 40 30 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -30 40 70 1 0 0 0 1 0 0 0 1 2780.dat
+0 STEP
+1 71 -40 100 50 0 1 0 0 0 1 1 0 0 64179.dat
+0 STEP
+1 0 30 40 30 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 30 40 70 1 0 0 0 1 0 0 0 1 2780.dat
+0 STEP
+1 71 40 100 50 0 1 0 0 0 1 1 0 0 64179.dat
+0 STEP
+1 0 -50 160 30 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -50 160 70 1 0 0 0 1 0 0 0 1 2780.dat
+0 STEP
+1 0 -60 160 90 0 1 0 -1 0 0 0 0 1 32278.dat
+0 STEP
+1 0 50 160 30 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 50 160 70 1 0 0 0 1 0 0 0 1 2780.dat
+0 STEP
+1 0 60 160 90 0 1 0 -1 0 0 0 0 1 32278.dat
+0 STEP
+1 0 0 160 10 1 0 0 0 1 0 0 0 1 3737.dat
+0 STEP
+1 71 -80 160 10 0 0 1 0 1 0 -1 0 0 3713.dat
+1 71 80 160 10 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+1 0 0 160 90 1 0 0 0 1 0 0 0 1 3737.dat
+0 STEP
+1 71 -80 160 90 0 0 1 0 1 0 -1 0 0 3713.dat
+1 71 80 160 90 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+0 Axle and inner spacer
+1 71 0 0 -30 0 0 1 0 1 0 -1 0 0 32073.dat
+1 71 0 0 -20 1 0 0 0 -1 0 0 0 -1 3713.dat
+0 STEP
+0 Lightweight barrier arm, cross axle engages the end hole
+1 4 40 0 -46 0 0 1 1 0 0 0 1 0 11478.dat
+0 STEP
+0 Outer retainer
+1 71 0 0 -61 1 0 0 0 -1 0 0 0 -1 3713.dat
